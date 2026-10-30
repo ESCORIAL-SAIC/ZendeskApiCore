@@ -46,6 +46,8 @@ public partial class ESCORIALContext : DbContext
     public virtual DbSet<ItemReclamo> ItemsReclamo { get; set; }
     public virtual DbSet<UdItemReclamoSt> UdItemsReclamoSt { get; set; }
     public virtual DbSet<UdItemReclamoNuevo> UdItemsReclamoNuevo { get; set; }
+    public virtual DbSet<ProblemaGeneral> ProblemasGenerales { get; set; }
+    public virtual DbSet<AdjuntoReclamo> AdjuntosReclamo { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) {}
 
@@ -186,6 +188,14 @@ public partial class ESCORIALContext : DbContext
                 .UseIdentityAlwaysColumn();
         });
         
+        modelBuilder.Entity<AdjuntoReclamo>(entity =>
+        {
+            entity.Property(e => e.Id)
+                .ValueGeneratedOnAdd()
+                .UseIdentityAlwaysColumn();
+            entity.Property(e => e.Fecha).HasDefaultValueSql("now()");
+        });
+
         modelBuilder.HasSequence("aux_suceso_inc_seq");
         modelBuilder.HasSequence("hibernate_sequence", "web");
 

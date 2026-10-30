@@ -34,4 +34,7 @@ public partial class ItemReclamoWebZendesk
     [Column("reclamo_id")]
     [StringLength(60)]
     public string ReclamoId { get; set; }
+
+    [Column("problemageneral_id")]
+    public Guid? ProblemaGeneralId { get; set; }
 }

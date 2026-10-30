@@ -5,6 +5,8 @@ VisualStudioVersion = 17.10.35004.147
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZendeskApiCore", "ZendeskApiCore\ZendeskApiCore.csproj", "{1BA49053-D324-443D-A8AE-E80B151D721E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZendeskApiCore.Tests", "ZendeskApiCore.Tests\ZendeskApiCore.Tests.csproj", "{CF3F3562-F044-42EE-9791-CB52321E968B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{1BA49053-D324-443D-A8AE-E80B151D721E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1BA49053-D324-443D-A8AE-E80B151D721E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1BA49053-D324-443D-A8AE-E80B151D721E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF3F3562-F044-42EE-9791-CB52321E968B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF3F3562-F044-42EE-9791-CB52321E968B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF3F3562-F044-42EE-9791-CB52321E968B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF3F3562-F044-42EE-9791-CB52321E968B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
