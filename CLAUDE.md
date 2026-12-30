@@ -25,6 +25,8 @@ GitHub Actions; branches `dev` (release candidates) and `main` (stable). Merge c
 - `publicar.yml`, on merge, releases that same zip without rebuilding: `X.Y.Z-rc.N` for `dev`, `X.Y.Z` for the `dev` → `main` PR. **Every merge to `dev` publishes an rc.**
 - The version lives in annotated tags (`versionCode=N`), never in the csproj. PR label sets the bump: `bugfix` (default), `feature`, `breaking`.
 - Job `desplegar` (in `publicar.yml`) installs stable releases only, on a self-hosted runner on the IIS server (label `iis-zendesk-api`, exclusive to this job). The deploy script lives on the server, not here. It relies on anonymous `GET /version` and `GET /health/ready` (200 if the DB is reachable, else 503). Run pending `sql/` scripts before merging to `main`: the health check does not detect missing tables.
+- The self-hosted runner has a pre-job filter on the server that rejects anything except `publicar.yml` from `main`. Renaming that workflow or changing its trigger requires updating the filter first.
+- `claude.yml` runs the Claude agent on GitHub-hosted runners, only for `maurinicolas`: `@claude` in an issue or PR conversation, or a review with "Request changes". It opens PRs to `dev`; it never approves or merges.
 - The repo is public, so release zips are too: never commit real settings; only the placeholder `appsettings.json` ships.
 
 ## Architecture
