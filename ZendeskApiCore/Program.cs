@@ -146,6 +146,19 @@ if (app.Environment.IsDevelopment() || app.Environment.IsStaging() || app.Enviro
     app.UseSwaggerUI();
 }
 
+// Las usa el despliegue automático para decidir si hace rollback. Van antes de la
+// redirección a HTTPS para poder consultarlas por HTTP desde el propio servidor.
+app.Map("/version", rama => rama.Run(contexto => contexto.Response.WriteAsJsonAsync(new
+{
+    version = Assembly.GetExecutingAssembly()
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0]
+})));
+app.Map("/health/ready", rama => rama.Run(async contexto =>
+{
+    var db = contexto.RequestServices.GetRequiredService<ESCORIALContext>();
+    contexto.Response.StatusCode = await db.Database.CanConnectAsync(contexto.RequestAborted) ? 200 : 503;
+}));
+
 app.UseHttpsRedirection();
 
 app.UseAuthentication();

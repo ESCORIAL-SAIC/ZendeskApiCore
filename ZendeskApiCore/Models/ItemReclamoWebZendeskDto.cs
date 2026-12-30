@@ -5,5 +5,6 @@ public class ItemReclamoWebZendeskDto
     public string? ArticuloId { get; set; }
     public string? Descripcion { get; set; }
     public string? ProblemaId { get; set; }
+    public Guid? ProblemaGeneralId { get; set; }
 }
 
