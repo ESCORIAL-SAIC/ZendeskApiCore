@@ -16,6 +16,16 @@ dotnet tool restore                          # restores dotnet-ef 8.0.6 from Zen
 
 Swagger UI is served at `/swagger` in all environments. No linter configured. Tests: `dotnet test ZendeskApiCore.sln` (xUnit project `ZendeskApiCore.Tests/`, unit tests like `AdjuntoValidador`, plus controller tests for adjuntos and ProblemaGeneral on in-memory SQLite; never touch the real DB). `ZendeskApiCore/ZendeskApiCore.http` is a stale template and doesn't reflect the real endpoints.
 
+## CI/CD
+
+GitHub Actions; branches `dev` (release candidates) and `main` (stable). Merge commits only.
+
+- `tests.yml` (check `test`) runs the tests on every PR to `dev`/`main`.
+- `build-pr.yml` (check `Compilar API`) publishes the PR's code with its final version into `zendesk-api-core-<version>.zip`. PRs to `dev` must be up to date with it.
+- `publicar.yml`, on merge, releases that same zip without rebuilding: `X.Y.Z-rc.N` for `dev`, `X.Y.Z` for the `dev` → `main` PR. **Every merge to `dev` publishes an rc.**
+- The version lives in annotated tags (`versionCode=N`), never in the csproj. PR label sets the bump: `bugfix` (default), `feature`, `breaking`.
+- The repo is public, so release zips are too: never commit real settings; only the placeholder `appsettings.json` ships.
+
 ## Architecture
 
 - **No service/repository layer.** Controllers (`Controllers/`) inject `ESCORIALContext`, `IMapper` and `ILogger` via primary constructors and query EF Core directly, mostly with LINQ query syntax and left joins (`join ... into x from y in x.DefaultIfEmpty()`) that project into DTOs.
