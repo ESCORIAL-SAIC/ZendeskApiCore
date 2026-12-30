@@ -278,8 +278,22 @@ namespace ZendeskApiCore.Controllers
                     context.ReclamosWebZendesk.Remove(reclamoWebZendesk);
                     foreach (var item in itemsReclamoWebZendesk)
                         context.ItemsReclamoWebZendesk.Remove(item);
+                    var adjuntos = await context.AdjuntosReclamo.Where(x => x.ReclamoId == id).ToListAsync();
+                    context.AdjuntosReclamo.RemoveRange(adjuntos);
                     await context.SaveChangesAsync();
                     await transaction.CommitAsync();
+                    // Los archivos van después del commit: si algo falla antes, no se pierde ninguno.
+                    foreach (var adjunto in adjuntos)
+                    {
+                        try
+                        {
+                            System.IO.File.Delete(RutaCompletaAdjunto(adjunto.Ruta));
+                        }
+                        catch (Exception ex)
+                        {
+                            logger.LogError(ex, "Reclamo {ReclamoId} borrado, pero quedó en disco el adjunto {Ruta}", id, adjunto.Ruta);
+                        }
+                    }
                     return NoContent();
                 }
                 catch (Exception)

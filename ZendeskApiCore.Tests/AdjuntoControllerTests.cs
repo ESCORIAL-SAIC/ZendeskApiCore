@@ -180,4 +180,32 @@ public class AdjuntoControllerTests : IDisposable
         Assert.Single(lista);
         Assert.DoesNotContain(typeof(AdjuntoReclamoDto).GetProperties(), p => p.Name == "Ruta");
     }
+
+    [Fact]
+    public async Task DeleteReclamo_BorraSusAdjuntosDeBdYDisco_YNoLosDeOtros()
+    {
+        _bd.Ejecutar("INSERT INTO reclamowebzendesk (id) VALUES (2)");
+        await Ctrl(_carpeta).PostAdjunto(1, Archivo("a.pdf", Pdf, "application/pdf"));
+        await Ctrl(_carpeta).PostAdjunto(2, Archivo("b.pdf", Pdf, "application/pdf"));
+
+        Assert.IsType<NoContentResult>(await Ctrl(_carpeta).DeleteReclamoWebZendesk(1));
+
+        var queda = Assert.Single(_ctx.AdjuntosReclamo.ToList());
+        Assert.Equal(2, queda.ReclamoId);
+        Assert.Equal(queda.Ruta, Path.GetFileName(Assert.Single(Directory.GetFiles(_carpeta))));
+    }
+
+    [Fact]
+    public async Task DeleteReclamo_SiFallaElBorradoEnDisco_IgualBorraElReclamo()
+    {
+        Directory.CreateDirectory(_carpeta);
+        InsertarAdjunto("../afuera.pdf"); // RutaCompletaAdjunto la rechaza
+        Assert.IsType<NoContentResult>(await Ctrl(_carpeta).DeleteReclamoWebZendesk(1));
+        Assert.Empty(_ctx.AdjuntosReclamo);
+        Assert.Empty(_ctx.ReclamosWebZendesk);
+    }
+
+    [Fact]
+    public async Task DeleteReclamo_SinAdjuntosNiCarpetaConfigurada_Devuelve204() =>
+        Assert.IsType<NoContentResult>(await Ctrl(null).DeleteReclamoWebZendesk(1));
 }
